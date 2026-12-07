@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAN THE SYSTEM | Kenyan Grade 1–9 Rationalized CBE / CBA Schemes of Work Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            emerald: {
+              850: '#065f46',
+              950: '#022c22',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .dropzone-active {
+      border-color: #059669 !important;
+      background-color: #ecfdf5 !important;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
+
+  <!-- TOP AUTHORITY & CLOUD SYNC BAR -->
+  <div class="bg-emerald-950 text-emerald-100 text-xs py-2 px-4 border-b border-emerald-900">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-amber-400"></span>
+        <span class="font-medium tracking-wide">KICD Rationalized CBE / CBA Curriculum Portal • Grades 1–9 (2026 Ready)</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="openCloudSetupDirect()" id="connectionStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 transition cursor-pointer" title="Click to configure Firebase Cloud connection">
+          <span id="connectionStatusDot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+          <span id="connectionStatusText">Ready — Configure Cloud Keys</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER & PRIMARY NAVIGATION -->
+  <header class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-emerald-900 text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-0">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4">
+        <!-- Brand Identity (Clickable Home Reset) -->
+        <button onclick="navigatePortalSection('catalog', true)" class="flex items-center gap-3.5 text-left group focus:outline-none">
+          <div class="w-12 h-12 rounded-xl bg-amber-500 group-hover:bg-amber-400 text-emerald-950 flex items-center justify-center shadow-md shrink-0 transition">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 id="headerBrandTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white group-hover:text-amber-200 transition">DAN THE SYSTEM</h1>
+              <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-amber-500 text-emerald-950 rounded-md">CBE / CBA</span>
+            </div>
+            <p id="headerBrandSubtitle" class="text-xs sm:text-sm text-emerald-100/90 font-medium">Kenyan Rationalized CBE / CBA Schemes of Work Portal (Grades 1 – 9)</p>
+          </div>
+        </button>
+
+        <!-- Live Stats & Admin Control Button -->
+        <div class="flex flex-wrap items-center justify-between md:justify-end gap-3">
+          <div class="flex items-center gap-3 bg-emerald-950/60 border border-emerald-700/60 rounded-xl px-3.5 py-2 text-xs">
+            <button onclick="navigatePortalSection('catalog', true)" class="text-center pr-3 border-r border-emerald-700/60 hover:opacity-80 transition">
+              <div id="statTotalSchemes" class="text-base font-extrabold text-amber-400">0</div>
+              <div class="text-emerald-200 text-[11px]">Schemes</div>
+            </button>
+            <button onclick="navigatePortalSection('levels')" class="text-center pr-3 border-r border-emerald-700/60 hover:opacity-80 transition">
+              <div class="text-base font-extrabold text-white">1 – 9</div>
+              <div class="text-emerald-200 text-[11px]">Grades</div>
+            </button>
+            <button onclick="navigatePortalSection('guide')" class="text-center hover:opacity-80 transition">
+              <div class="text-base font-extrabold text-white">1 – 3</div>
+              <div class="text-emerald-200 text-[11px]">Terms</div>
+            </button>
+          </div>
+
+          <button id="adminToggleBtn" onclick="handleAdminButtonClick()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm bg-amber-500 hover:bg-amber-400 text-emerald-950 shadow-md transition active:scale-[0.98]">
+            <svg id="adminLockIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span id="adminBtnLabel">Admin Control Center</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE PORTAL NAVIGATION TABS -->
+      <nav aria-label="Portal Navigation" class="flex overflow-x-auto gap-1.5 border-t border-emerald-700/60 pt-2.5">
+        <button onclick="navigatePortalSection('catalog')" id="navTab-catalog" class="portal-nav-btn px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl bg-slate-50 text-emerald-900 shadow-sm whitespace-nowrap transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+          </svg>
+          <span>All Schemes Catalog</span>
+        </button>
+
+        <button onclick="navigatePortalSection('levels')" id="navTab-levels" class="portal-nav-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl text-emerald-100 hover:bg-emerald-800/80 whitespace-nowrap transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+          </svg>
+          <span>Browse by Level & Strands</span>
+        </button>
+
+        <button onclick="navigatePortalSection('guide')" id="navTab-guide" class="portal-nav-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl text-emerald-100 hover:bg-emerald-800/80 whitespace-nowrap transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>KICD Curriculum Guide & Templates</span>
+        </button>
+
+        <button onclick="handleAdminButtonClick()" id="navTab-admin" class="portal-nav-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl text-amber-300 hover:bg-emerald-800/80 whitespace-nowrap transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+          </svg>
+          <span>Admin Dashboard & Cloud Setup</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ========================================================= -->
+    <!-- ADMIN CONTROL CENTER (UNLOCKED VIA PIN)                   -->
+    <!-- ========================================================= -->
+    <section id="adminDashboardSection" class="hidden mb-8 bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden animate-fade-up">
+      <div class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/40 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-white">DAN THE SYSTEM — Admin Control Center</h2>
+            <p class="text-xs text-slate-400">Upload Schemes of Work, Manage Repository, Configure Firebase Cloud & Export Standalone Build</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="lockAdminPanel()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+            Lock & Exit Admin
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Navigation Sub-Tabs -->
+      <div class="border-b border-slate-200 bg-slate-50 px-6 flex overflow-x-auto gap-2 pt-3">
+        <button onclick="switchAdminTab('upload')" id="tabBtn-upload" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 border-emerald-700 text-emerald-800 bg-white shadow-sm whitespace-nowrap">
+          1. Upload & Publish Scheme
+        </button>
+        <button onclick="switchAdminTab('manage')" id="tabBtn-manage" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap">
+          2. Manage Published Catalog (<span id="adminManageCount">0</span>)
+        </button>
+        <button onclick="switchAdminTab('firebase')" id="tabBtn-firebase" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap">
+          3. Firebase Cloud & Security Setup
+        </button>
+        <button onclick="switchAdminTab('settings')" id="tabBtn-settings" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap">
+          4. Portal Settings & PIN
+        </button>
+      </div>
+
+      <!-- TAB 1: UPLOAD & PUBLISH SCHEME -->
+      <div id="adminTab-upload" class="admin-tab-panel p-6">
+        <form id="uploadSchemeForm" onsubmit="handleUploadScheme(event)" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Grade Level *</label>
+                <select id="upGrade" required onchange="syncUploadLearningAreas()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none">
+                  <optgroup label="Lower Primary (G1–G3)">
+                    <option value="Grade 1">Grade 1</option>
+                    <option value="Grade 2">Grade 2</option>
+                    <option value="Grade 3">Grade 3</option>
+                  </optgroup>
+                  <optgroup label="Upper Primary (G4–G6)">
+                    <option value="Grade 4" selected>Grade 4</option>
+                    <option value="Grade 5">Grade 5</option>
+                    <option value="Grade 6">Grade 6</option>
+                  </optgroup>
+                  <optgroup label="Junior School (G7–G9)">
+                    <option value="Grade 7">Grade 7</option>
+                    <option value="Grade 8">Grade 8</option>
+                    <option value="Grade 9">Grade 9</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Term *</label>
+                <select id="upTerm" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none">
+                  <option value="Term 1">Term 1</option>
+                  <option value="Term 2">Term 2</option>
+                  <option value="Term 3">Term 3</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Academic Year *</label>
+                <select id="upYear" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none">
+                  <option value="2026" selected>2026</option>
+                  <option value="2027">2027</option>
+                  <option value="2025">2025</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Learning Area *</label>
+                <select id="upLearningArea" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none"></select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Scheme Title *</label>
+                <input type="text" id="upTitle" required placeholder="e.g., Grade 4 Mathematics Term 1 Scheme" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Author / School</label>
+                <input type="text" id="upAuthor" value="DAN THE SYSTEM" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Strands, Sub-Strands & KICD Curriculum Notes *</label>
+              <textarea id="upDescription" rows="3" required placeholder="List key strands covered (e.g., Numbers, Measurement, Geometry) and KICD rationalized curriculum design alignment..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none"></textarea>
+            </div>
+          </div>
+
+          <!-- File Dropzone & Upload Progress -->
+          <div class="flex flex-col justify-between bg-slate-50 rounded-2xl p-5 border border-slate-200">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Scheme Document (.PDF, .DOC, .DOCX, .XLSX)</label>
+              <div id="dropZone" onclick="document.getElementById('upFileInput').click()" class="border-2 border-dashed border-slate-300 hover:border-emerald-600 rounded-xl p-6 text-center cursor-pointer transition bg-white">
+                <input type="file" id="upFileInput" accept=".pdf,.doc,.docx,.xlsx,.xls" class="hidden" onchange="handleFileSelection(this.files[0])" />
+                <div class="w-11 h-11 rounded-full bg-emerald-50 text-emerald-700 mx-auto flex items-center justify-center mb-2.5">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                  </svg>
+                </div>
+                <p id="selectedFileName" class="text-sm font-semibold text-slate-800">Click or drag & drop file here</p>
+                <p id="selectedFileMeta" class="text-xs text-slate-500 mt-1">Supports PDF, DOC, DOCX, XLSX (Max 25MB)</p>
+              </div>
+
+              <!-- Live Upload Progress -->
+              <div id="uploadProgressWrapper" class="hidden mt-4">
+                <div class="flex justify-between text-xs font-semibold text-emerald-800 mb-1">
+                  <span id="uploadProgressLabel">Uploading scheme document...</span>
+                  <span id="uploadProgressPercent">0%</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                  <div id="uploadProgressBar" class="bg-emerald-600 h-2.5 rounded-full transition-all duration-150" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" id="publishSubmitBtn" class="mt-5 w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Publish Scheme to Portal</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB 2: MANAGE PUBLISHED CATALOG -->
+      <div id="adminTab-manage" class="admin-tab-panel hidden p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div class="flex flex-wrap items-center gap-2 flex-1">
+            <div class="relative flex-1 min-w-[220px] max-w-md">
+              <input type="text" id="adminTableSearch" oninput="renderAdminTable()" placeholder="Search published schemes by title, grade, or subject..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none" />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+            <select id="adminTableGradeFilter" onchange="renderAdminTable()" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium outline-none">
+              <option value="ALL">All Grades</option>
+              <option value="Grade 1">Grade 1</option>
+              <option value="Grade 2">Grade 2</option>
+              <option value="Grade 3">Grade 3</option>
+              <option value="Grade 4">Grade 4</option>
+              <option value="Grade 5">Grade 5</option>
+              <option value="Grade 6">Grade 6</option>
+              <option value="Grade 7">Grade 7</option>
+              <option value="Grade 8">Grade 8</option>
+              <option value="Grade 9">Grade 9</option>
+            </select>
+          </div>
+          <button onclick="restoreStarterCatalog()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
+            Restore Default KICD Catalog
+          </button>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase font-bold">
+              <tr>
+                <th class="px-4 py-3 text-left">Scheme Title</th>
+                <th class="px-4 py-3 text-left">Grade & Term</th>
+                <th class="px-4 py-3 text-left">Learning Area</th>
+                <th class="px-4 py-3 text-left">Format</th>
+                <th class="px-4 py-3 text-center">Downloads</th>
+                <th class="px-4 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminSchemesTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: FIREBASE CLOUD & SECURITY SETUP -->
+      <div id="adminTab-firebase" class="admin-tab-panel hidden p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-base font-bold text-slate-900">Firebase v10 Cloud Firestore & Storage</h3>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Live Production Sync</span>
+            </div>
+            <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+              Connect your Firebase Web App credentials to synchronize schemes across all teachers globally and store uploaded binary documents in Firebase Cloud Storage. Until keys are saved, uploaded documents persist locally in browser IndexedDB.
+            </p>
+
+            <form id="firebaseConfigForm" onsubmit="saveFirebaseConfig(event)" class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">apiKey *</label>
+                  <input type="text" id="fb_apiKey" required placeholder="AIzaSy..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono focus:border-emerald-600 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">authDomain *</label>
+                  <input type="text" id="fb_authDomain" required placeholder="your-app.firebaseapp.com" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono focus:border-emerald-600 outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">projectId *</label>
+                  <input type="text" id="fb_projectId" required placeholder="your-project-id" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono focus:border-emerald-600 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">storageBucket *</label>
+                  <input type="text" id="fb_storageBucket" required placeholder="your-app.appspot.com" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono focus:border-emerald-600 outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">messagingSenderId *</label>
+                  <input type="text" id="fb_messagingSenderId" required placeholder="1234567890" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono focus:border-emerald-600 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">appId *</label>
+                  <input type="text" id="fb_appId" required placeholder="1:123456:web:abcdef" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono focus:border-emerald-600 outline-none" />
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 pt-3">
+                <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow transition">
+                  Save & Connect Firebase Cloud
+                </button>
+                <button type="button" onclick="exportStandaloneHtmlWithKeys()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 text-xs font-bold shadow transition">
+                  Export Standalone index.html with Embedded Keys
+                </button>
+                <button type="button" onclick="disconnectFirebaseCloud()" class="px-3.5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">
+                  Disconnect Keys
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Production Security Rules -->
+          <div class="bg-slate-900 text-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Production Firestore & Storage Security Rules</span>
+                <button onclick="copySecurityRules()" class="px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-xs font-bold text-white transition">
+                  Copy Security Rules
+                </button>
+              </div>
+              <p class="text-xs text-slate-400 mb-3">
+                Paste these rules in your Firebase Console so visiting educators can read and download schemes freely while write/delete access is protected:
+              </p>
+              <pre id="securityRulesSnippet" class="text-[11px] leading-relaxed font-mono bg-slate-950 p-3.5 rounded-xl border border-slate-800 overflow-x-auto text-emerald-300">// 1. Cloud Firestore Rules (cba_schemes collection)
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /cba_schemes/{schemeId} {
+      allow read: if true;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['downloads']);
+      allow create, delete: if request.auth != null;
+    }
+  }
+}
+
+// 2. Firebase Cloud Storage Rules (schemes/ bucket)
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /schemes/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null
+                   && request.resource.size &lt; 25 * 1024 * 1024;
+    }
+  }
+}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: PORTAL SETTINGS & PIN -->
+      <div id="adminTab-settings" class="admin-tab-panel hidden p-6">
+        <form onsubmit="savePortalSettings(event)" class="max-w-xl space-y-4">
+          <h3 class="text-base font-bold text-slate-900">Portal Identity & Admin Security</h3>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Portal Brand Title</label>
+            <input type="text" id="settingBrandTitle" value="DAN THE SYSTEM" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Portal Tagline / Subtitle</label>
+            <input type="text" id="settingBrandSubtitle" value="Kenyan Rationalized CBE / CBA Schemes of Work Portal (Grades 1 – 9)" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Update Admin PIN (4–8 Digits)</label>
+            <input type="password" id="settingAdminPin" maxlength="8" placeholder="Leave blank to keep current PIN" class="w-full sm:w-64 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono outline-none focus:border-emerald-600" />
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow transition">
+            Save Portal Settings
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PORTAL SECTION 1: ALL SCHEMES CATALOG                     -->
+    <!-- ========================================================= -->
+    <section id="portalSection-catalog" class="portal-section space-y-6">
+      <!-- Filter & Search Control Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <!-- Level Quick-Jump Pills -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
+          <div class="flex flex-wrap items-center gap-2" id="levelPillsContainer">
+            <button onclick="setLevelFilter('ALL')" data-level="ALL" class="level-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-800 text-white shadow-sm transition">
+              All Grades (1–9)
+            </button>
+            <button onclick="setLevelFilter('LOWER')" data-level="LOWER" class="level-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Lower Primary (G1–G3)
+            </button>
+            <button onclick="setLevelFilter('UPPER')" data-level="UPPER" class="level-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Upper Primary (G4–G6)
+            </button>
+            <button onclick="setLevelFilter('JUNIOR')" data-level="JUNIOR" class="level-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Junior School (G7–G9)
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <!-- Grid / List View Switcher -->
+            <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50">
+              <button onclick="setCatalogViewMode('grid')" id="viewBtn-grid" class="px-2.5 py-1 rounded-md text-xs font-bold bg-white text-emerald-800 shadow-sm transition">Grid</button>
+              <button onclick="setCatalogViewMode('list')" id="viewBtn-list" class="px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">List</button>
+            </div>
+            <button onclick="resetAllFilters()" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 underline underline-offset-2">
+              Reset Filters
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Dropdown Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
+          <div class="lg:col-span-4 relative">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Search Schemes & Strands</label>
+            <div class="relative">
+              <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Title, strand, sub-strand, keyword..." class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none" />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Specific Grade</label>
+            <select id="gradeSelect" onchange="applyFilters()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium focus:border-emerald-600 outline-none">
+              <option value="ALL">All Grades</option>
+              <option value="Grade 1">Grade 1</option>
+              <option value="Grade 2">Grade 2</option>
+              <option value="Grade 3">Grade 3</option>
+              <option value="Grade 4">Grade 4</option>
+              <option value="Grade 5">Grade 5</option>
+              <option value="Grade 6">Grade 6</option>
+              <option value="Grade 7">Grade 7</option>
+              <option value="Grade 8">Grade 8</option>
+              <option value="Grade 9">Grade 9</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-3">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Learning Area (Subject)</label>
+            <select id="learningAreaSelect" onchange="applyFilters()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium focus:border-emerald-600 outline-none"></select>
+          </div>
+
+          <div class="lg:col-span-2">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Term</label>
+            <select id="termSelect" onchange="applyFilters()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium focus:border-emerald-600 outline-none">
+              <option value="ALL">All Terms</option>
+              <option value="Term 1">Term 1</option>
+              <option value="Term 2">Term 2</option>
+              <option value="Term 3">Term 3</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-1">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Year</label>
+            <select id="yearSelect" onchange="applyFilters()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium focus:border-emerald-600 outline-none">
+              <option value="ALL">All</option>
+              <option value="2026">2026</option>
+              <option value="2027">2027</option>
+              <option value="2025">2025</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Count & Sort Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <p class="text-sm text-slate-600">
+          Showing <span id="visibleCountLabel" class="font-bold text-slate-900">0</span> rationalized schemes of work
+        </p>
+        <div class="flex items-center gap-2 text-xs text-slate-500">
+          <span>Sort by:</span>
+          <select id="sortSelect" onchange="applyFilters()" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-medium text-slate-700 outline-none">
+            <option value="newest">Newest Published</option>
+            <option value="gradeAsc">Grade (1 → 9)</option>
+            <option value="popular">Most Downloaded</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- SCHEMES CATALOG CONTAINER -->
+      <div id="schemesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <!-- Empty Search State -->
+      <div id="emptyCatalogState" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center">
+        <div class="w-14 h-14 rounded-full bg-slate-100 text-slate-400 mx-auto flex items-center justify-center mb-3">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+        <h3 class="text-base font-bold text-slate-900">No Matching Schemes Found</h3>
+        <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Try clearing your search terms or resetting filters to browse all rationalized Grades 1–9 schemes.</p>
+        <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 transition">
+          Show All Schemes
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PORTAL SECTION 2: BROWSE BY LEVEL & STRANDS DIRECTORY     -->
+    <!-- ========================================================= -->
+    <section id="portalSection-levels" class="portal-section hidden space-y-6 animate-fade-up">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h2 class="text-xl font-extrabold text-slate-900">Kenyan Rationalized CBE Curriculum Directory (Grades 1–9)</h2>
+        <p class="text-sm text-slate-600 mt-1">Click any Grade pill or Learning Area tile below to immediately open its published Schemes of Work.</p>
+
+        <div id="levelDirectoryCards" class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+          <!-- Populated dynamically via JS with clickable Grade & Learning Area buttons -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PORTAL SECTION 3: KICD CURRICULUM GUIDE & TEMPLATES       -->
+    <!-- ========================================================= -->
+    <section id="portalSection-guide" class="portal-section hidden space-y-6 animate-fade-up">
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        <div class="bg-emerald-900 text-white p-6">
+          <h2 class="text-xl font-extrabold">KICD Rationalized CBE Lesson Allocation & Teacher Reference Guide</h2>
+          <p class="text-xs sm:text-sm text-emerald-100 mt-1">Official Kenyan Competency Based Education weekly lesson counts, term structure, and downloadable planning templates.</p>
+        </div>
+
+        <!-- Guide Sub-tabs -->
+        <div class="border-b border-slate-200 bg-slate-50 px-6 pt-3 flex overflow-x-auto gap-2">
+          <button onclick="switchGuideTab('lessons')" id="guideTabBtn-lessons" class="guide-tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 border-emerald-700 text-emerald-800 bg-white">
+            Weekly Lesson Allocation (G1–G9)
+          </button>
+          <button onclick="switchGuideTab('templates')" id="guideTabBtn-templates" class="guide-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-slate-600 hover:text-slate-900">
+            Downloadable Blank CBE Templates
+          </button>
+        </div>
+
+        <!-- Guide Tab 1: Weekly Lesson Allocation -->
+        <div id="guidePanel-lessons" class="guide-panel p-6 overflow-x-auto">
+          <table class="min-w-full divide-y divide-slate-200 text-sm border border-slate-200 rounded-xl">
+            <thead class="bg-slate-50 text-slate-700 text-xs uppercase font-bold">
+              <tr>
+                <th class="px-4 py-3 text-left">Curriculum Band</th>
+                <th class="px-4 py-3 text-left">Rationalized Learning Areas</th>
+                <th class="px-4 py-3 text-center">Lessons / Week</th>
+                <th class="px-4 py-3 text-right">Quick Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="px-4 py-3.5 font-bold text-emerald-900">Lower Primary (Grades 1–3)</td>
+                <td class="px-4 py-3.5 text-xs text-slate-600">Indigenous Language (2), Kiswahili (4), English (5), Mathematics (5), Religious Education (3), Environmental Activities (4), Creative Activities (7), Pastoral/PPI (1)</td>
+                <td class="px-4 py-3.5 text-center font-extrabold text-slate-900">31 Lessons (30 mins)</td>
+                <td class="px-4 py-3.5 text-right">
+                  <button onclick="jumpToFilteredLevel('LOWER')" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">View G1–G3 Schemes</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3.5 font-bold text-emerald-900">Upper Primary (Grades 4–6)</td>
+                <td class="px-4 py-3.5 text-xs text-slate-600">English (5), Kiswahili (4), Mathematics (5), Religious Education (3), Science & Technology (4), Agriculture & Nutrition (4), Social Studies (3), Creative Arts (6), Pastoral/PPI (1)</td>
+                <td class="px-4 py-3.5 text-center font-extrabold text-slate-900">35 Lessons (35 mins)</td>
+                <td class="px-4 py-3.5 text-right">
+                  <button onclick="jumpToFilteredLevel('UPPER')" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">View G4–G6 Schemes</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3.5 font-bold text-emerald-900">Junior School (Grades 7–9)</td>
+                <td class="px-4 py-3.5 text-xs text-slate-600">English (5), Kiswahili (4), Mathematics (5), Religious Education (4), Social Studies (4), Integrated Science (5), Pre-Technical Studies (4), Agriculture & Nutrition (4), Creative Arts & Sports (5), Pastoral/PPI (1)</td>
+                <td class="px-4 py-3.5 text-center font-extrabold text-slate-900">41 Lessons (40 mins)</td>
+                <td class="px-4 py-3.5 text-right">
+                  <button onclick="jumpToFilteredLevel('JUNIOR')" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">View G7–G9 Schemes</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Guide Tab 2: Blank Templates -->
+        <div id="guidePanel-templates" class="guide-panel hidden p-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="border border-slate-200 rounded-xl p-5 flex flex-col justify-between bg-slate-50">
+            <div>
+              <span class="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-900 text-xs font-bold">DOC / TXT</span>
+              <h3 class="text-base font-bold text-slate-900 mt-2">Blank KICD Rationalized Scheme of Work Template</h3>
+              <p class="text-xs text-slate-600 mt-1">Pre-formatted 13-week table with Week, Lesson, Strand, Sub-strand, SLOs, Key Inquiry Questions, Learning Experiences, Resources, Assessment & Reflection columns.</p>
+            </div>
+            <button onclick="downloadOfficialTemplate('scheme')" class="mt-4 w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Download Blank Scheme</button>
+          </div>
+
+          <div class="border border-slate-200 rounded-xl p-5 flex flex-col justify-between bg-slate-50">
+            <div>
+              <span class="px-2.5 py-0.5 rounded bg-amber-100 text-amber-900 text-xs font-bold">CBE / CBA</span>
+              <h3 class="text-base font-bold text-slate-900 mt-2">CBE Lesson Plan & Observation Rubric</h3>
+              <p class="text-xs text-slate-600 mt-1">Aligned to Core Competencies, Pertinent & Contemporary Issues (PCIs), Values, and 4-point Assessment Rubric (EE, ME, AE, BE).</p>
+            </div>
+            <button onclick="downloadOfficialTemplate('lesson')" class="mt-4 w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Download Lesson Plan</button>
+          </div>
+
+          <div class="border border-slate-200 rounded-xl p-5 flex flex-col justify-between bg-slate-50">
+            <div>
+              <span class="px-2.5 py-0.5 rounded bg-blue-100 text-blue-900 text-xs font-bold">RECORDS</span>
+              <h3 class="text-base font-bold text-slate-900 mt-2">Record of Work Covered Logbook</h3>
+              <p class="text-xs text-slate-600 mt-1">Weekly tracking register for Head of Department / Headteacher curriculum supervision across Terms 1, 2 & 3.</p>
+            </div>
+            <button onclick="downloadOfficialTemplate('record')" class="mt-4 w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Download Record Log</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- INTERACTIVE FOOTER (EVERY LINK CLICKABLE) -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-12 py-10 px-4">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-xs">
+      <div>
+        <div class="text-white font-extrabold text-base tracking-tight mb-2">DAN THE SYSTEM</div>
+        <p class="text-slate-400 leading-relaxed">
+          Empowering Kenyan educators with KICD Rationalized Competency Based Education (CBE / CBA) Schemes of Work for Grades 1–9.
+        </p>
+      </div>
+
+      <div>
+        <div class="text-white font-bold uppercase tracking-wider mb-3">Curriculum Levels</div>
+        <ul class="space-y-2">
+          <li><button onclick="jumpToFilteredLevel('LOWER')" class="hover:text-amber-400 transition">Lower Primary (Grades 1–3)</button></li>
+          <li><button onclick="jumpToFilteredLevel('UPPER')" class="hover:text-amber-400 transition">Upper Primary (Grades 4–6)</button></li>
+          <li><button onclick="jumpToFilteredLevel('JUNIOR')" class="hover:text-amber-400 transition">Junior School (Grades 7–9)</button></li>
+          <li><button onclick="navigatePortalSection('levels')" class="hover:text-amber-400 transition">All Learning Areas Directory</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="text-white font-bold uppercase tracking-wider mb-3">Term Quick Filters</div>
+        <ul class="space-y-2">
+          <li><button onclick="jumpToFilteredTerm('Term 1')" class="hover:text-amber-400 transition">Term 1 Rationalized Schemes</button></li>
+          <li><button onclick="jumpToFilteredTerm('Term 2')" class="hover:text-amber-400 transition">Term 2 Rationalized Schemes</button></li>
+          <li><button onclick="jumpToFilteredTerm('Term 3')" class="hover:text-amber-400 transition">Term 3 Rationalized Schemes</button></li>
+          <li><button onclick="navigatePortalSection('guide')" class="hover:text-amber-400 transition">KICD Lesson Allocation Guide</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="text-white font-bold uppercase tracking-wider mb-3">System & Cloud Administration</div>
+        <ul class="space-y-2">
+          <li><button onclick="handleAdminButtonClick()" class="hover:text-amber-400 transition">Admin Control Center</button></li>
+          <li><button onclick="openCloudSetupDirect()" class="hover:text-amber-400 transition">Firebase Cloud Configuration</button></li>
+          <li><button onclick="openCloudSetupDirect()" class="hover:text-amber-400 transition">Firestore & Storage Security Rules</button></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: ADMIN PIN AUTHENTICATION                         -->
+  <!-- ========================================================= -->
+  <div id="pinModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 animate-fade-up">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Admin Verification</h3>
+            <p class="text-xs text-slate-500">Enter PIN to access Control Center</p>
+          </div>
+        </div>
+        <button onclick="closePinModal()" class="text-slate-400 hover:text-slate-600 p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form onsubmit="verifyAdminPin(event)" class="space-y-4">
+        <div>
+          <input type="password" id="pinInputField" maxlength="8" placeholder="••••" class="w-full text-center tracking-[0.5em] text-xl font-bold py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none" />
+          <p class="text-[11px] text-slate-500 mt-2 text-center">Default Admin PIN: <span class="font-mono font-bold text-slate-700">1234</span> (Editable in Portal Settings)</p>
+        </div>
+        <div class="flex gap-2.5">
+          <button type="button" onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">
+            Cancel
+          </button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow">
+            Unlock Control Center
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: SCHEME DETAILS PREVIEW                           -->
+  <!-- ========================================================= -->
+  <div id="previewModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200 animate-fade-up">
+      <div class="bg-emerald-900 text-white px-6 py-4 flex items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span id="prevGradeBadge" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-500 text-emerald-950">Grade 4</span>
+            <span id="prevTermBadge" class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-800 text-emerald-100 border border-emerald-700">Term 1 • 2026</span>
+            <span id="prevFormatBadge" class="px-2 py-0.5 rounded-md text-xs font-bold bg-white/15 text-white">PDF</span>
+          </div>
+          <h3 id="prevTitle" class="text-lg font-bold leading-snug">Scheme Title</h3>
+        </div>
+        <button onclick="closePreviewModal()" class="text-emerald-200 hover:text-white p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs">
+          <div>
+            <span class="text-slate-500 block">Learning Area</span>
+            <span id="prevSubject" class="font-bold text-slate-900">Mathematics</span>
+          </div>
+          <div>
+            <span class="text-slate-500 block">Prepared By</span>
+            <span id="prevAuthor" class="font-bold text-slate-900">DAN THE SYSTEM</span>
+          </div>
+          <div>
+            <span class="text-slate-500 block">File Size</span>
+            <span id="prevSize" class="font-bold text-slate-900">1.4 MB</span>
+          </div>
+          <div>
+            <span class="text-slate-500 block">Downloads</span>
+            <span id="prevDownloads" class="font-bold text-emerald-700">128</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Strands, Sub-Strands & Curriculum Coverage</h4>
+          <p id="prevDescription" class="text-sm text-slate-700 leading-relaxed bg-slate-50/70 p-3.5 rounded-xl border border-slate-100"></p>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl overflow-hidden">
+          <div class="bg-slate-100 px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+            KICD Rationalized Scheme Columns Included
+          </div>
+          <div class="p-3.5 text-xs text-slate-600 grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="bg-slate-50 p-2 rounded border border-slate-100 font-medium">✓ Week & Lesson</div>
+            <div class="bg-slate-50 p-2 rounded border border-slate-100 font-medium">✓ Strand / Sub-strand</div>
+            <div class="bg-slate-50 p-2 rounded border border-slate-100 font-medium">✓ Specific Outcomes</div>
+            <div class="bg-slate-50 p-2 rounded border border-slate-100 font-medium">✓ Key Inquiry Qs</div>
+            <div class="bg-slate-50 p-2 rounded border border-slate-100 font-medium">✓ Learning Experiences</div>
+            <div class="bg-slate-50 p-2 rounded border border-slate-100 font-medium">✓ Learning Resources</div>
+            <div class="bg-slate-50 p-2 rounded border border-slate-100 font-medium">✓ Assessment Methods</div>
+            <div class="bg-slate-50 p-2 rounded border border-slate-100 font-medium">✓ Reflection Column</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button id="prevCopyLinkBtn" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">
+            Copy Direct Scheme Reference
+          </button>
+          <div class="flex items-center gap-2.5">
+            <button onclick="closePreviewModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">
+              Close
+            </button>
+            <button id="prevDownloadBtn" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-md flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Download Full Scheme</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: EDIT SCHEME METADATA                             -->
+  <!-- ========================================================= -->
+  <div id="editModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 animate-fade-up">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-slate-900">Edit Scheme Metadata</h3>
+        <button onclick="closeEditModal()" class="text-slate-400 hover:text-slate-600">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form onsubmit="saveEditedScheme(event)" class="space-y-3.5">
+        <input type="hidden" id="editSchemeId" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Scheme Title</label>
+          <input type="text" id="editTitle" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-emerald-600" />
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Grade</label>
+            <select id="editGrade" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm outline-none">
+              <option value="Grade 1">Grade 1</option>
+              <option value="Grade 2">Grade 2</option>
+              <option value="Grade 3">Grade 3</option>
+              <option value="Grade 4">Grade 4</option>
+              <option value="Grade 5">Grade 5</option>
+              <option value="Grade 6">Grade 6</option>
+              <option value="Grade 7">Grade 7</option>
+              <option value="Grade 8">Grade 8</option>
+              <option value="Grade 9">Grade 9</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Term</label>
+            <select id="editTerm" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm outline-none">
+              <option value="Term 1">Term 1</option>
+              <option value="Term 2">Term 2</option>
+              <option value="Term 3">Term 3</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Year</label>
+            <select id="editYear" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm outline-none">
+              <option value="2026">2026</option>
+              <option value="2027">2027</option>
+              <option value="2025">2025</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Learning Area</label>
+          <select id="editLearningArea" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Strands & Curriculum Notes</label>
+          <textarea id="editDescription" rows="3" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-emerald-600"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ========================================================= -->
+  <!-- FIREBASE v10 MODULAR SDK + INDEXEDDB STORAGE ENGINE       -->
+  <!-- ========================================================= -->
+  <script type="module">
+    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, updateDoc, increment, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getStorage, ref, uploadBytesResumable, getDownloadURL, deleteObject
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+    // Optional Embedded Production Firebase Config (Populated automatically when exported via Admin Panel)
+    const EMBEDDED_FIREBASE_CONFIG = null;
+
+    // Authentic Kenyan Rationalized CBE Learning Areas by Curriculum Level
+    const CBE_LEARNING_AREAS = {
+      LOWER: [
+        "Mathematics",
+        "English",
+        "Kiswahili",
+        "Environmental Activities",
+        "Creative Activities",
+        "Religious Education (CRE/IRE)"
+      ],
+      UPPER: [
+        "Mathematics",
+        "English",
+        "Kiswahili",
+        "Science & Technology",
+        "Social Studies",
+        "Creative Arts",
+        "Agriculture & Nutrition",
+        "Religious Education (CRE/IRE)"
+      ],
+      JUNIOR: [
+        "Mathematics",
+        "English",
+        "Kiswahili",
+        "Integrated Science",
+        "Social Studies",
+        "Creative Arts & Sports",
+        "Agriculture & Nutrition",
+        "Pre-Technical Studies",
+        "Religious Education (CRE/IRE)"
+      ]
+    };
+
+    const ALL_LEARNING_AREAS = [
+      "Mathematics",
+      "English",
+      "Kiswahili",
+      "Environmental Activities",
+      "Science & Technology",
+      "Integrated Science",
+      "Social Studies",
+      "Creative Activities",
+      "Creative Arts",
+      "Creative Arts & Sports",
+      "Agriculture & Nutrition",
+      "Pre-Technical Studies",
+      "Religious Education (CRE/IRE)"
+    ];
+
+    // Pre-Seeded Kenyan KICD Rationalized Grades 1–9 Schemes of Work
+    const INITIAL_KICD_CATALOG = [
+      {
+        id: "kicd-g1-math-t1",
+        title: "Grade 1 Mathematics Term 1 Rationalized Scheme of Work",
+        grade: "Grade 1",
+        level: "LOWER",
+        term: "Term 1",
+        year: "2026",
+        learningArea: "Mathematics",
+        author: "DAN THE SYSTEM",
+        format: "DOCX",
+        fileSize: "1.2 MB",
+        uploadDate: "2026-01-08",
+        downloads: 342,
+        description: "Covers Strand 1.0 Numbers: Pre-number activities, sorting & grouping, matching & pairing, ordering, patterns, and whole numbers 1–50 aligned to KICD rationalized designs."
+      },
+      {
+        id: "kicd-g2-env-t1",
+        title: "Grade 2 Environmental Activities Term 1 Scheme of Work",
+        grade: "Grade 2",
+        level: "LOWER",
+        term: "Term 1",
+        year: "2026",
+        learningArea: "Environmental Activities",
+        author: "DAN THE SYSTEM",
+        format: "PDF",
+        fileSize: "980 KB",
+        uploadDate: "2026-01-10",
+        downloads: 219,
+        description: "Complete 13-week scheme covering Social Environment, Our Home, Family Needs, School Environment, and Personal Hygiene with key inquiry questions and assessment rubrics."
+      },
+      {
+        id: "kicd-g3-kisw-t2",
+        title: "Grade 3 Kiswahili Shughuli za Lugha Muhula wa 2",
+        grade: "Grade 3",
+        level: "LOWER",
+        term: "Term 2",
+        year: "2026",
+        learningArea: "Kiswahili",
+        author: "DAN THE SYSTEM",
+        format: "DOCX",
+        fileSize: "1.5 MB",
+        uploadDate: "2026-04-18",
+        downloads: 187,
+        description: "Mpangilio wa kazi wa Muhula wa Pili: Kusikiliza na Kuzungumza, Kusoma kwa Ufahamu, Kuandika na Sarufi (Mazingira, Usalama na Afya Bora)."
+      },
+      {
+        id: "kicd-g4-scitech-t1",
+        title: "Grade 4 Science & Technology Term 1 Rationalized Scheme",
+        grade: "Grade 4",
+        level: "UPPER",
+        term: "Term 1",
+        year: "2026",
+        learningArea: "Science & Technology",
+        author: "DAN THE SYSTEM",
+        format: "DOCX",
+        fileSize: "1.8 MB",
+        uploadDate: "2026-01-12",
+        downloads: 415,
+        description: "Covers Living Things & Their Environment (Plants, Animals, Human Digestive System) and Matter (States of Matter, Properties) with hands-on learner activities."
+      },
+      {
+        id: "kicd-g5-agri-t1",
+        title: "Grade 5 Agriculture & Nutrition Term 1 Merged CBE Scheme",
+        grade: "Grade 5",
+        level: "UPPER",
+        term: "Term 1",
+        year: "2026",
+        learningArea: "Agriculture & Nutrition",
+        author: "DAN THE SYSTEM",
+        format: "PDF",
+        fileSize: "1.6 MB",
+        uploadDate: "2026-01-14",
+        downloads: 298,
+        description: "Rationalized merged curriculum scheme covering Conservation of Resources (Soil conservation, Water harvesting) and Food Production Processes."
+      },
+      {
+        id: "kicd-g6-social-t2",
+        title: "Grade 6 Social Studies Term 2 Scheme of Work (Eastern Africa)",
+        grade: "Grade 6",
+        level: "UPPER",
+        term: "Term 2",
+        year: "2026",
+        learningArea: "Social Studies",
+        author: "DAN THE SYSTEM",
+        format: "DOCX",
+        fileSize: "1.4 MB",
+        uploadDate: "2026-04-20",
+        downloads: 264,
+        description: "Covers Natural & Built Environments in Eastern Africa, People & Population, Social Organization, and Resources & Economic Activities."
+      },
+      {
+        id: "kicd-g7-intsci-t1",
+        title: "Grade 7 Integrated Science Term 1 Junior School Scheme",
+        grade: "Grade 7",
+        level: "JUNIOR",
+        term: "Term 1",
+        year: "2026",
+        learningArea: "Integrated Science",
+        author: "DAN THE SYSTEM",
+        format: "PDF",
+        fileSize: "2.1 MB",
+        uploadDate: "2026-01-09",
+        downloads: 512,
+        description: "Covers Scientific Investigation (Laboratory safety, Apparatus, SI Units) and Mixtures, Elements & Compounds (Separation of mixtures, Acids, Bases & Indicators)."
+      },
+      {
+        id: "kicd-g8-pretech-t1",
+        title: "Grade 8 Pre-Technical Studies Term 1 Rationalized Scheme",
+        grade: "Grade 8",
+        level: "JUNIOR",
+        term: "Term 1",
+        year: "2026",
+        learningArea: "Pre-Technical Studies",
+        author: "DAN THE SYSTEM",
+        format: "DOCX",
+        fileSize: "1.9 MB",
+        uploadDate: "2026-01-15",
+        downloads: 376,
+        description: "Merged Pre-Technical, Business & Computer Studies rationalized scheme: Foundations of Pre-Technical Studies, Communication, and Materials for Production."
+      },
+      {
+        id: "kicd-g9-math-t1",
+        title: "Grade 9 Mathematics Term 1 KJSEA Preparation Scheme",
+        grade: "Grade 9",
+        level: "JUNIOR",
+        term: "Term 1",
+        year: "2026",
+        learningArea: "Mathematics",
+        author: "DAN THE SYSTEM",
+        format: "PDF",
+        fileSize: "2.3 MB",
+        uploadDate: "2026-01-11",
+        downloads: 640,
+        description: "Comprehensive Grade 9 Term 1 scheme covering Integers, Cubes & Cube Roots, Indices & Logarithms, Compound Proportions, and Matrices."
+      },
+      {
+        id: "kicd-g9-creative-t3",
+        title: "Grade 9 Creative Arts & Sports Term 3 Scheme of Work",
+        grade: "Grade 9",
+        level: "JUNIOR",
+        term: "Term 3",
+        year: "2026",
+        learningArea: "Creative Arts & Sports",
+        author: "DAN THE SYSTEM",
+        format: "PDF",
+        fileSize: "1.7 MB",
+        uploadDate: "2026-08-25",
+        downloads: 195,
+        description: "Integrates Visual Arts, Performing Arts (Music & Dance), and Sports (Athletics, Ball Games & Swimming) with practical performance tasks."
+      }
+    ];
+
+    // IndexedDB Binary File Store for Persistent Local File Uploads
+    const IDB_NAME = "DanTheSystem_CBA_ProdDB";
+    const IDB_STORE = "uploaded_files";
+
+    function openBinaryDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveBinaryFile(id, fileBlob, fileName, mimeType) {
+      const db = await openBinaryDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put({ fileBlob, fileName, mimeType }, id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function getBinaryFile(id) {
+      const db = await openBinaryDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, "readonly");
+        const req = tx.objectStore(IDB_STORE).get(id);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function deleteBinaryFile(id) {
+      const db = await openBinaryDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).delete(id);
+        tx.oncomplete = () => resolve();
+      });
+    }
+
+    // Application State
+    let state = {
+      schemes: [],
+      levelFilter: "ALL",
+      viewMode: "grid",
+      activeSection: "catalog",
+      isAdminUnlocked: false,
+      firebaseConnected: false,
+      db: null,
+      storage: null,
+      unsubscribeSnapshot: null,
+      selectedUploadFile: null
+    };
+
+    const STORAGE_KEY_SCHEMES = "dts_cba_prod_schemes_v2";
+    const STORAGE_KEY_FB_CONFIG = "dts_cba_prod_firebase_v2";
+    const STORAGE_KEY_ADMIN_PIN = "dts_cba_prod_pin_v2";
+    const STORAGE_KEY_SETTINGS = "dts_cba_prod_settings_v2";
+
+    function getLevelFromGrade(grade) {
+      if (["Grade 1", "Grade 2", "Grade 3"].includes(grade)) return "LOWER";
+      if (["Grade 4", "Grade 5", "Grade 6"].includes(grade)) return "UPPER";
+      return "JUNIOR";
+    }
+
+    function formatFileSize(bytes) {
+      if (!bytes || isNaN(bytes)) return "1.4 MB";
+      if (bytes < 1024) return bytes + " B";
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    window.showToast = function(message, type = "success") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      const colors = {
+        success: "bg-emerald-900 text-white border-emerald-700",
+        error: "bg-rose-900 text-white border-rose-700",
+        info: "bg-slate-900 text-white border-slate-700"
+      };
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border text-xs font-semibold animate-fade-up ${colors[type] || colors.info}`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-rose-400' : 'bg-amber-400'} shrink-0"></span>
+        <span class="flex-1">${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.25s ease";
+        setTimeout(() => toast.remove(), 250);
+      }, 3400);
+    };
+
+    // Portal Section Navigation (Zero Dead Links)
+    window.navigatePortalSection = function(sectionName, resetFiltersFlag = false) {
+      state.activeSection = sectionName;
+
+      document.querySelectorAll(".portal-section").forEach((sec) => sec.classList.add("hidden"));
+      const target = document.getElementById(`portalSection-${sectionName}`);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".portal-nav-btn").forEach((btn) => {
+        if (btn.id === `navTab-${sectionName}`) {
+          btn.className = "portal-nav-btn px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl bg-slate-50 text-emerald-900 shadow-sm whitespace-nowrap transition flex items-center gap-2";
+        } else {
+          const isAdminBtn = btn.id === "navTab-admin";
+          btn.className = `portal-nav-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl ${isAdminBtn ? "text-amber-300" : "text-emerald-100"} hover:bg-emerald-800/80 whitespace-nowrap transition flex items-center gap-2`;
+        }
+      });
+
+      if (resetFiltersFlag) {
+        resetAllFilters();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.jumpToFilteredLevel = function(level) {
+      navigatePortalSection("catalog", false);
+      setLevelFilter(level);
+    };
+
+    window.jumpToFilteredTerm = function(term) {
+      navigatePortalSection("catalog", false);
+      document.getElementById("termSelect").value = term;
+      applyFilters();
+    };
+
+    window.jumpToGradeAndSubject = function(grade, subject) {
+      navigatePortalSection("catalog", false);
+      setLevelFilter(getLevelFromGrade(grade));
+      document.getElementById("gradeSelect").value = grade;
+      if (subject) {
+        document.getElementById("learningAreaSelect").value = subject;
+      }
+      applyFilters();
+    };
+
+    // Render Level & Learning Areas Directory Cards
+    function renderLevelDirectory() {
+      const container = document.getElementById("levelDirectoryCards");
+      const bands = [
+        {
+          key: "LOWER",
+          title: "Lower Primary",
+          grades: ["Grade 1", "Grade 2", "Grade 3"],
+          badge: "Early Years Education",
+          areas: CBE_LEARNING_AREAS.LOWER
+        },
+        {
+          key: "UPPER",
+          title: "Upper Primary",
+          grades: ["Grade 4", "Grade 5", "Grade 6"],
+          badge: "Middle School Band 1",
+          areas: CBE_LEARNING_AREAS.UPPER
+        },
+        {
+          key: "JUNIOR",
+          title: "Junior School",
+          grades: ["Grade 7", "Grade 8", "Grade 9"],
+          badge: "KJSEA Pathway Track",
+          areas: CBE_LEARNING_AREAS.JUNIOR
+        }
+      ];
+
+      container.innerHTML = bands.map((band) => {
+        const count = state.schemes.filter((s) => (s.level || getLevelFromGrade(s.grade)) === band.key).length;
+        return `
+          <div class="border border-slate-200 rounded-2xl p-5 bg-slate-50/60 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900">${band.badge}</span>
+                <span class="text-xs font-bold text-slate-500">${count} Schemes</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-slate-900">${band.title}</h3>
+
+              <div class="mt-3">
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Click a Grade to Open Schemes:</span>
+                <div class="flex flex-wrap gap-2">
+                  ${band.grades.map((g) => `
+                    <button onclick="jumpToGradeAndSubject('${g}', 'ALL')" class="px-3 py-1.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+                      ${g}
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Rationalized Learning Areas:</span>
+                <div class="flex flex-wrap gap-1.5">
+                  ${band.areas.map((area) => `
+                    <button onclick="jumpToGradeAndSubject('${band.grades[0]}', '${area}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 text-slate-700 hover:text-emerald-900 text-xs font-medium transition">
+                      ${area}
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+
+            <button onclick="jumpToFilteredLevel('${band.key}')" class="mt-5 w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+              Browse All ${band.title} Schemes →
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Curriculum Guide Sub-tabs & Template Downloads
+    window.switchGuideTab = function(tab) {
+      document.querySelectorAll(".guide-panel").forEach((p) => p.classList.add("hidden"));
+      document.querySelectorAll(".guide-tab-btn").forEach((b) => {
+        b.className = "guide-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-slate-600 hover:text-slate-900";
+      });
+      document.getElementById(`guidePanel-${tab}`).classList.remove("hidden");
+      document.getElementById(`guideTabBtn-${tab}`).className = "guide-tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 border-emerald-700 text-emerald-800 bg-white";
+    };
+
+    window.downloadOfficialTemplate = function(type) {
+      const templates = {
+        scheme: {
+          filename: "KICD_Rationalized_Scheme_of_Work_Template.doc",
+          body: "DAN THE SYSTEM — OFFICIAL KICD RATIONALIZED SCHEME OF WORK TEMPLATE (GRADES 1–9)\n\nSCHOOL: ____________________  GRADE: ______  LEARNING AREA: ________________  TERM: ____  YEAR: 2026\n\nWEEK | LESSON | STRAND | SUB-STRAND | SPECIFIC LEARNING OUTCOMES | KEY INQUIRY QUESTIONS | LEARNING EXPERIENCES | LEARNING RESOURCES | ASSESSMENT METHODS | REFLECTION\nWeek 1 | 1 | | | By the end of the lesson, the learner should be able to: | | | | | \n"
+        },
+        lesson: {
+          filename: "CBE_Lesson_Plan_and_Assessment_Rubric.doc",
+          body: "DAN THE SYSTEM — CBE LESSON PLAN & 4-POINT ASSESSMENT RUBRIC\n\nGRADE: ______  LEARNING AREA: ________________  STRAND: ________________  SUB-STRAND: ________________\nCORE COMPETENCIES: Communication & Collaboration, Critical Thinking, Digital Literacy\nVALUES & PCIs: Responsibility, Integrity, Environmental Conservation\nASSESSMENT RUBRIC: Exceeding Expectations (EE) | Meeting Expectations (ME) | Approaching Expectations (AE) | Below Expectations (BE)\n"
+        },
+        record: {
+          filename: "Record_of_Work_Covered_Logbook.doc",
+          body: "DAN THE SYSTEM — RECORD OF WORK COVERED REGISTER\n\nGRADE: ______  LEARNING AREA: ________________  TERM: ____  TEACHER: ____________________\nWEEK | WORK COVERED (STRAND & SUB-STRAND) | REFLECTION / REMARKS | TEACHER SIGN | HOD / HEADTEACHER SIGN\n"
+        }
+      };
+      const item = templates[type] || templates.scheme;
+      const blob = new Blob([item.body], { type: "application/msword;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = item.filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast(`Downloaded "${item.filename}"`, "success");
+    };
+
+    // Dropdown Population
+    function populateLearningAreaDropdowns() {
+      const filterSelect = document.getElementById("learningAreaSelect");
+      const editSelect = document.getElementById("editLearningArea");
+
+      const currentFilter = filterSelect.value;
+      let areas = ALL_LEARNING_AREAS;
+      if (state.levelFilter !== "ALL" && CBE_LEARNING_AREAS[state.levelFilter]) {
+        areas = CBE_LEARNING_AREAS[state.levelFilter];
+      }
+
+      filterSelect.innerHTML = `<option value="ALL">All Learning Areas (${areas.length})</option>` +
+        areas.map((a) => `<option value="${a}">${a}</option>`).join("");
+
+      if (areas.includes(currentFilter)) {
+        filterSelect.value = currentFilter;
+      }
+
+      editSelect.innerHTML = ALL_LEARNING_AREAS.map((a) => `<option value="${a}">${a}</option>`).join("");
+      syncUploadLearningAreas();
+    }
+
+    window.syncUploadLearningAreas = function() {
+      const grade = document.getElementById("upGrade").value;
+      const lvl = getLevelFromGrade(grade);
+      const areas = CBE_LEARNING_AREAS[lvl] || ALL_LEARNING_AREAS;
+      document.getElementById("upLearningArea").innerHTML = areas.map((a) => `<option value="${a}">${a}</option>`).join("");
+    };
+
+    // Local Storage Persistence
+    function loadStoredSchemes() {
+      const raw = localStorage.getItem(STORAGE_KEY_SCHEMES);
+      if (raw) {
+        try {
+          state.schemes = JSON.parse(raw);
+        } catch (e) {
+          state.schemes = [...INITIAL_KICD_CATALOG];
+        }
+      } else {
+        state.schemes = [...INITIAL_KICD_CATALOG];
+        saveStoredSchemes();
+      }
+      refreshUI();
+    }
+
+    function saveStoredSchemes() {
+      localStorage.setItem(STORAGE_KEY_SCHEMES, JSON.stringify(state.schemes));
+    }
+
+    // Cloud Connection Status UI
+    function updateConnectionBadge(connected, projectId = "") {
+      state.firebaseConnected = connected;
+      const badge = document.getElementById("connectionStatusBadge");
+      const dot = document.getElementById("connectionStatusDot");
+      const text = document.getElementById("connectionStatusText");
+
+      if (connected) {
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 transition cursor-pointer";
+        dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-400";
+        text.textContent = `Connected to Firebase Cloud${projectId ? ` (${projectId})` : ""}`;
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 transition cursor-pointer";
+        dot.className = "w-1.5 h-1.5 rounded-full bg-amber-400";
+        text.textContent = "Ready — Configure Cloud Keys";
+      }
+    }
+
+    // Connect Live Firebase v10 Firestore & Storage
+    async function connectToFirebase(configObj) {
+      try {
+        if (state.unsubscribeSnapshot) {
+          state.unsubscribeSnapshot();
+          state.unsubscribeSnapshot = null;
+        }
+        const existingApps = getApps();
+        for (const app of existingApps) {
+          await deleteApp(app);
+        }
+
+        const app = initializeApp(configObj);
+        const db = getFirestore(app);
+        const storage = getStorage(app);
+
+        state.db = db;
+        state.storage = storage;
+
+        const schemesCol = collection(db, "cba_schemes");
+        state.unsubscribeSnapshot = onSnapshot(schemesCol, (snapshot) => {
+          const liveList = [];
+          snapshot.forEach((docSnap) => {
+            liveList.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          state.schemes = liveList;
+          updateConnectionBadge(true, configObj.projectId);
+          refreshUI();
+        }, (err) => {
+          console.error("Firestore sync error:", err);
+          showToast("Firebase Firestore connection error: " + err.message, "error");
+          updateConnectionBadge(false);
+          loadStoredSchemes();
+        });
+
+        document.getElementById("fb_apiKey").value = configObj.apiKey || "";
+        document.getElementById("fb_authDomain").value = configObj.authDomain || "";
+        document.getElementById("fb_projectId").value = configObj.projectId || "";
+        document.getElementById("fb_storageBucket").value = configObj.storageBucket || "";
+        document.getElementById("fb_messagingSenderId").value = configObj.messagingSenderId || "";
+        document.getElementById("fb_appId").value = configObj.appId || "";
+      } catch (err) {
+        console.error("Firebase initialization failed:", err);
+        showToast("Invalid Firebase keys. Verify configuration.", "error");
+        updateConnectionBadge(false);
+        loadStoredSchemes();
+      }
+    }
+
+    function refreshUI() {
+      document.getElementById("statTotalSchemes").textContent = state.schemes.length;
+      document.getElementById("adminManageCount").textContent = state.schemes.length;
+      applyFilters();
+      renderAdminTable();
+      renderLevelDirectory();
+    }
+
+    // Filter & View Controls
+    window.setCatalogViewMode = function(mode) {
+      state.viewMode = mode;
+      document.getElementById("viewBtn-grid").className = mode === "grid"
+        ? "px-2.5 py-1 rounded-md text-xs font-bold bg-white text-emerald-800 shadow-sm transition"
+        : "px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+      document.getElementById("viewBtn-list").className = mode === "list"
+        ? "px-2.5 py-1 rounded-md text-xs font-bold bg-white text-emerald-800 shadow-sm transition"
+        : "px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+      applyFilters();
+    };
+
+    window.setLevelFilter = function(level) {
+      state.levelFilter = level;
+      document.querySelectorAll(".level-pill").forEach((btn) => {
+        btn.className = btn.dataset.level === level
+          ? "level-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-800 text-white shadow-sm transition"
+          : "level-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+      });
+
+      const gradeSelect = document.getElementById("gradeSelect");
+      if (level !== "ALL" && gradeSelect.value !== "ALL") {
+        if (getLevelFromGrade(gradeSelect.value) !== level) {
+          gradeSelect.value = "ALL";
+        }
+      }
+
+      populateLearningAreaDropdowns();
+      applyFilters();
+    };
+
+    window.resetAllFilters = function() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("gradeSelect").value = "ALL";
+      document.getElementById("termSelect").value = "ALL";
+      document.getElementById("yearSelect").value = "ALL";
+      setLevelFilter("ALL");
+      document.getElementById("learningAreaSelect").value = "ALL";
+      applyFilters();
+    };
+
+    window.applyFilters = function() {
+      const search = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grade = document.getElementById("gradeSelect").value;
+      const learningArea = document.getElementById("learningAreaSelect").value;
+      const term = document.getElementById("termSelect").value;
+      const year = document.getElementById("yearSelect").value;
+      const sortBy = document.getElementById("sortSelect").value;
+
+      let filtered = state.schemes.filter((item) => {
+        const itemLevel = item.level || getLevelFromGrade(item.grade);
+        if (state.levelFilter !== "ALL" && itemLevel !== state.levelFilter) return false;
+        if (grade !== "ALL" && item.grade !== grade) return false;
+        if (learningArea !== "ALL" && item.learningArea !== learningArea) return false;
+        if (term !== "ALL" && item.term !== term) return false;
+        if (year !== "ALL" && String(item.year) !== year) return false;
+
+        if (search) {
+          const hay = `${item.title} ${item.grade} ${item.learningArea} ${item.term} ${item.description} ${item.author || ""}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      if (sortBy === "gradeAsc") {
+        filtered.sort((a, b) => parseInt(a.grade.replace(/\D/g, "")) - parseInt(b.grade.replace(/\D/g, "")));
+      } else if (sortBy === "popular") {
+        filtered.sort((a, b) => (b.downloads || 0) - (a.downloads || 0));
+      } else {
+        filtered.sort((a, b) => String(b.uploadDate || "").localeCompare(String(a.uploadDate || "")));
+      }
+
+      document.getElementById("visibleCountLabel").textContent = filtered.length;
+      renderSchemesGrid(filtered);
+    };
+
+    function renderSchemesGrid(list) {
+      const grid = document.getElementById("schemesGrid");
+      const emptyState = document.getElementById("emptyCatalogState");
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      grid.className = state.viewMode === "list"
+        ? "grid grid-cols-1 gap-3.5"
+        : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5";
+
+      grid.innerHTML = list.map((scheme) => {
+        const isPdf = (scheme.format || "PDF").toUpperCase() === "PDF";
+        const formatBadgeClass = isPdf
+          ? "bg-rose-50 text-rose-700 border-rose-200"
+          : "bg-blue-50 text-blue-700 border-blue-200";
+
+        if (state.viewMode === "list") {
+          return `
+            <article class="bg-white rounded-2xl border border-slate-200 hover:border-emerald-500/60 shadow-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition">
+              <div class="space-y-1 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-emerald-900 text-white">${scheme.grade}</span>
+                  <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-900">${scheme.term} • ${scheme.year}</span>
+                  <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">${scheme.learningArea}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${formatBadgeClass}">${(scheme.format || "PDF").toUpperCase()}</span>
+                </div>
+                <h3 onclick="openPreviewModal('${scheme.id}')" class="text-base font-bold text-slate-900 hover:text-emerald-800 cursor-pointer transition">${scheme.title}</h3>
+                <p class="text-xs text-slate-600 line-clamp-1">${scheme.description}</p>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <span class="text-xs text-slate-500 mr-2"><strong class="text-emerald-700">${scheme.downloads || 0}</strong> DLs</span>
+                <button onclick="openPreviewModal('${scheme.id}')" class="py-2 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold transition">Preview</button>
+                <button onclick="triggerDownloadScheme('${scheme.id}')" class="py-2 px-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition">Download</button>
+              </div>
+            </article>
+          `;
+        }
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 hover:border-emerald-500/60 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden group">
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-emerald-900 text-white">${scheme.grade}</span>
+                  <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-900">${scheme.term} • ${scheme.year}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${formatBadgeClass}">${(scheme.format || "PDF").toUpperCase()}</span>
+              </div>
+
+              <div class="mb-2">
+                <button onclick="jumpToGradeAndSubject('${scheme.grade}', '${scheme.learningArea}')" class="inline-block text-xs font-semibold text-emerald-700 hover:underline bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                  ${scheme.learningArea}
+                </button>
+              </div>
+
+              <h3 onclick="openPreviewModal('${scheme.id}')" class="text-base font-bold text-slate-900 group-hover:text-emerald-800 cursor-pointer transition line-clamp-2 mb-2">
+                ${scheme.title}
+              </h3>
+              <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">
+                ${scheme.description}
+              </p>
+            </div>
+
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100">
+              <div class="flex items-center justify-between text-[11px] text-slate-500 mb-3">
+                <span>Size: <strong class="text-slate-700">${scheme.fileSize || "1.4 MB"}</strong></span>
+                <span>Updated: <strong class="text-slate-700">${scheme.uploadDate || "2026-01-10"}</strong></span>
+                <span><strong class="text-emerald-700">${scheme.downloads || 0}</strong> downloads</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="openPreviewModal('${scheme.id}')" class="py-2 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold transition text-center">
+                  Preview Details
+                </button>
+                <button onclick="triggerDownloadScheme('${scheme.id}')" class="py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                  <span>Download</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Real Production Download Pipeline (Firebase Cloud Storage -> IndexedDB Binary -> Formatted KICD Document)
+    window.triggerDownloadScheme = async function(schemeId) {
+      const scheme = state.schemes.find((s) => s.id === schemeId);
+      if (!scheme) return;
+
+      if (state.firebaseConnected && state.db && !schemeId.startsWith("kicd-") && !schemeId.startsWith("local-")) {
+        try {
+          await updateDoc(doc(state.db, "cba_schemes", schemeId), {
+            downloads: increment(1)
+          });
+        } catch (e) {
+          console.warn("Download counter update skipped:", e);
+        }
+      } else {
+        scheme.downloads = (scheme.downloads || 0) + 1;
+        saveStoredSchemes();
+        refreshUI();
+      }
+
+      // 1. Check Firebase Cloud Storage URL
+      if (scheme.downloadUrl) {
+        const a = document.createElement("a");
+        a.href = scheme.downloadUrl;
+        a.target = "_blank";
+        a.download = scheme.originalFileName || `${scheme.title.replace(/[^a-z0-9]/gi, "_")}.${(scheme.format || "pdf").toLowerCase()}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast(`Downloading "${scheme.title}" from Cloud Storage...`, "success");
+        return;
+      }
+
+      // 2. Check Persistent IndexedDB Binary File
+      if (scheme.hasBinaryFile) {
+        try {
+          const record = await getBinaryFile(scheme.id);
+          if (record && record.fileBlob) {
+            const url = URL.createObjectURL(record.fileBlob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = record.fileName || `${scheme.title}.${(scheme.format || "pdf").toLowerCase()}`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 5000);
+            showToast(`Downloaded "${record.fileName}"`, "success");
+            return;
+          }
+        } catch (err) {
+          console.warn("IndexedDB retrieval fallback:", err);
+        }
+      }
+
+      // 3. Generate Structured KICD Rationalized Scheme Document
+      const docContent = [
+        "================================================================================",
+        "DAN THE SYSTEM — KENYAN RATIONALIZED CBE / CBA SCHEME OF WORK",
+        "================================================================================",
+        `SCHEME TITLE  : ${scheme.title}`,
+        `GRADE LEVEL   : ${scheme.grade}`,
+        `LEARNING AREA : ${scheme.learningArea}`,
+        `TERM & YEAR   : ${scheme.term}, ${scheme.year}`,
+        `PREPARED BY   : ${scheme.author || "DAN THE SYSTEM"}`,
+        `CURRICULUM    : KICD Rationalized Competency Based Education (CBE)`,
+        "--------------------------------------------------------------------------------",
+        "STRANDS, SUB-STRANDS & CURRICULUM COVERAGE:",
+        scheme.description,
+        "--------------------------------------------------------------------------------",
+        "WEEK | LESSON | STRAND / SUB-STRAND | SPECIFIC LEARNING OUTCOMES | KEY INQUIRY QUESTIONS | LEARNING EXPERIENCES | LEARNING RESOURCES | ASSESSMENT | REFLECTION",
+        "Week 1 | 1–5 | Strand 1.0 Core Foundations | By the end of the lesson, the learner should be able to identify, explain, and demonstrate key strand competencies. | How do we apply these concepts in everyday life? | Guided discovery, group discussions, practical demonstrations | KICD Curriculum Design, Approved Coursebook, Digital Devices | Observation, Oral Questions, Written Exercise | Done",
+        "Week 2 | 1–5 | Strand 1.2 Guided Practice & Application | Apply rationalized sub-strand skills to solve real-world tasks and collaborate effectively. | What strategies help solve practical challenges? | Peer collaboration, hands-on manipulatives, project work | Charts, Realia, Assessment Rubrics | Portfolio, Rubric Checklist | Done",
+        "================================================================================",
+        "Published via DAN THE SYSTEM Grade 1–9 Kenyan CBE / CBA Portal"
+      ].join("\n");
+
+      const blob = new Blob([docContent], { type: "application/msword;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${scheme.grade}_${scheme.learningArea}_${scheme.term}_${scheme.year}.doc`.replace(/\s+/g, "_");
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      showToast(`Downloaded "${scheme.title}"`, "success");
+    };
+
+    // Preview Modal Logic
+    window.openPreviewModal = function(schemeId) {
+      const scheme = state.schemes.find((s) => s.id === schemeId);
+      if (!scheme) return;
+
+      document.getElementById("prevGradeBadge").textContent = scheme.grade;
+      document.getElementById("prevTermBadge").textContent = `${scheme.term} • ${scheme.year}`;
+      document.getElementById("prevFormatBadge").textContent = (scheme.format || "PDF").toUpperCase();
+      document.getElementById("prevTitle").textContent = scheme.title;
+      document.getElementById("prevSubject").textContent = scheme.learningArea;
+      document.getElementById("prevAuthor").textContent = scheme.author || "DAN THE SYSTEM";
+      document.getElementById("prevSize").textContent = scheme.fileSize || "1.4 MB";
+      document.getElementById("prevDownloads").textContent = scheme.downloads || 0;
+      document.getElementById("prevDescription").textContent = scheme.description;
+
+      document.getElementById("prevDownloadBtn").onclick = () => {
+        closePreviewModal();
+        triggerDownloadScheme(scheme.id);
+      };
+
+      document.getElementById("prevCopyLinkBtn").onclick = () => {
+        const refText = `${scheme.title} (${scheme.grade} - ${scheme.learningArea}, ${scheme.term} ${scheme.year}) | DAN THE SYSTEM`;
+        const ta = document.createElement("textarea");
+        ta.value = refText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("Scheme citation copied to clipboard!", "success");
+      };
+
+      document.getElementById("previewModal").classList.remove("hidden");
+    };
+
+    window.closePreviewModal = function() {
+      document.getElementById("previewModal").classList.add("hidden");
+    };
+
+    // Admin Control Center & Cloud Shortcut
+    window.openCloudSetupDirect = function() {
+      if (state.isAdminUnlocked) {
+        const sec = document.getElementById("adminDashboardSection");
+        sec.classList.remove("hidden");
+        switchAdminTab("firebase");
+        sec.scrollIntoView({ behavior: "smooth" });
+      } else {
+        state.openFirebaseAfterUnlock = true;
+        handleAdminButtonClick();
+      }
+    };
+
+    window.handleAdminButtonClick = function() {
+      if (state.isAdminUnlocked) {
+        const sec = document.getElementById("adminDashboardSection");
+        sec.classList.remove("hidden");
+        sec.scrollIntoView({ behavior: "smooth" });
+      } else {
+        document.getElementById("pinInputField").value = "";
+        document.getElementById("pinModal").classList.remove("hidden");
+        setTimeout(() => document.getElementById("pinInputField").focus(), 80);
+      }
+    };
+
+    window.closePinModal = function() {
+      document.getElementById("pinModal").classList.add("hidden");
+    };
+
+    window.verifyAdminPin = function(e) {
+      e.preventDefault();
+      const entered = document.getElementById("pinInputField").value.trim();
+      const savedPin = localStorage.getItem(STORAGE_KEY_ADMIN_PIN) || "1234";
+
+      if (entered === savedPin) {
+        state.isAdminUnlocked = true;
+        closePinModal();
+        const sec = document.getElementById("adminDashboardSection");
+        sec.classList.remove("hidden");
+        document.getElementById("adminBtnLabel").textContent = "Admin Unlocked";
+        document.getElementById("adminLockIcon").innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />`;
+        if (state.openFirebaseAfterUnlock) {
+          state.openFirebaseAfterUnlock = false;
+          switchAdminTab("firebase");
+        }
+        sec.scrollIntoView({ behavior: "smooth" });
+        showToast("Admin Control Center unlocked.", "success");
+      } else {
+        showToast("Incorrect Admin PIN.", "error");
+        document.getElementById("pinInputField").value = "";
+      }
+    };
+
+    window.lockAdminPanel = function() {
+      state.isAdminUnlocked = false;
+      document.getElementById("adminDashboardSection").classList.add("hidden");
+      document.getElementById("adminBtnLabel").textContent = "Admin Control Center";
+      document.getElementById("adminLockIcon").innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />`;
+      showToast("Admin session locked.", "info");
+    };
+
+    window.switchAdminTab = function(tabName) {
+      document.querySelectorAll(".admin-tab-panel").forEach((el) => el.classList.add("hidden"));
+      document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+        btn.className = "admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap";
+      });
+
+      document.getElementById(`adminTab-${tabName}`).classList.remove("hidden");
+      document.getElementById(`tabBtn-${tabName}`).className = "admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 border-emerald-700 text-emerald-800 bg-white shadow-sm whitespace-nowrap";
+    };
+
+    // Drag & Drop File Upload
+    const dropZone = document.getElementById("dropZone");
+    ["dragenter", "dragover"].forEach((evt) => {
+      dropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropZone.classList.add("dropzone-active");
+      });
+    });
+    ["dragleave", "drop"].forEach((evt) => {
+      dropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropZone.classList.remove("dropzone-active");
+      });
+    });
+    dropZone.addEventListener("drop", (e) => {
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleFileSelection(e.dataTransfer.files[0]);
+      }
+    });
+
+    window.handleFileSelection = function(file) {
+      if (!file) return;
+      state.selectedUploadFile = file;
+      document.getElementById("selectedFileName").textContent = file.name;
+      document.getElementById("selectedFileMeta").textContent = `${formatFileSize(file.size)} • Ready for upload`;
+    };
+
+    // Upload & Publish Handler (Firebase Cloud Storage OR Persistent IndexedDB)
+    window.handleUploadScheme = async function(e) {
+      e.preventDefault();
+      const grade = document.getElementById("upGrade").value;
+      const term = document.getElementById("upTerm").value;
+      const year = document.getElementById("upYear").value;
+      const learningArea = document.getElementById("upLearningArea").value;
+      const title = document.getElementById("upTitle").value.trim();
+      const author = document.getElementById("upAuthor").value.trim() || "DAN THE SYSTEM";
+      const description = document.getElementById("upDescription").value.trim();
+      const file = state.selectedUploadFile;
+
+      const ext = file ? file.name.split(".").pop().toUpperCase() : "DOCX";
+      const fileSize = file ? formatFileSize(file.size) : "1.4 MB";
+      const today = new Date().toISOString().split("T")[0];
+
+      const progressWrap = document.getElementById("uploadProgressWrapper");
+      const progressBar = document.getElementById("uploadProgressBar");
+      const progressPct = document.getElementById("uploadProgressPercent");
+      const submitBtn = document.getElementById("publishSubmitBtn");
+
+      progressWrap.classList.remove("hidden");
+      submitBtn.disabled = true;
+
+      // Path A: Firebase Cloud Storage + Firestore
+      if (state.firebaseConnected && state.db && state.storage) {
+        try {
+          let downloadUrl = "";
+          let storagePath = "";
+
+          if (file) {
+            storagePath = `schemes/${grade.replace(/\s+/g, "_")}/${Date.now()}_${file.name}`;
+            const storageRef = ref(state.storage, storagePath);
+            const uploadTask = uploadBytesResumable(storageRef, file);
+
+            await new Promise((resolve, reject) => {
+              uploadTask.on(
+                "state_changed",
+                (snapshot) => {
+                  const pct = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
+                  progressBar.style.width = pct + "%";
+                  progressPct.textContent = pct + "%";
+                },
+                (err) => reject(err),
+                async () => {
+                  downloadUrl = await getDownloadURL(uploadTask.snapshot.ref);
+                  resolve();
+                }
+              );
+            });
+          } else {
+            progressBar.style.width = "100%";
+            progressPct.textContent = "100%";
+          }
+
+          await addDoc(collection(state.db, "cba_schemes"), {
+            title,
+            grade,
+            level: getLevelFromGrade(grade),
+            term,
+            year,
+            learningArea,
+            author,
+            description,
+            format: ext,
+            fileSize,
+            uploadDate: today,
+            downloads: 0,
+            downloadUrl,
+            originalFileName: file ? file.name : "",
+            storagePath,
+            createdAt: serverTimestamp()
+          });
+
+          showToast("Scheme uploaded to Firebase Cloud & published live!", "success");
+        } catch (err) {
+          console.error("Firebase upload failed:", err);
+          showToast("Firebase upload error: " + err.message, "error");
+        } finally {
+          resetUploadForm();
+        }
+        return;
+      }
+
+      // Path B: Persistent IndexedDB Binary Storage
+      try {
+        const newId = "local-" + Date.now();
+        progressBar.style.width = "55%";
+        progressPct.textContent = "55%";
+
+        let hasBinaryFile = false;
+        if (file) {
+          await saveBinaryFile(newId, file, file.name, file.type);
+          hasBinaryFile = true;
+        }
+
+        progressBar.style.width = "100%";
+        progressPct.textContent = "100%";
+
+        const newScheme = {
+          id: newId,
+          title,
+          grade,
+          level: getLevelFromGrade(grade),
+          term,
+          year,
+          learningArea,
+          author,
+          description,
+          format: ext,
+          fileSize,
+          uploadDate: today,
+          downloads: 0,
+          hasBinaryFile,
+          originalFileName: file ? file.name : ""
+        };
+
+        state.schemes.unshift(newScheme);
+        saveStoredSchemes();
+        refreshUI();
+        showToast("Scheme published & saved persistently!", "success");
+      } catch (err) {
+        showToast("Upload storage error: " + err.message, "error");
+      } finally {
+        resetUploadForm();
+      }
+    };
+
+    function resetUploadForm() {
+      document.getElementById("uploadSchemeForm").reset();
+      document.getElementById("upAuthor").value = "DAN THE SYSTEM";
+      state.selectedUploadFile = null;
+      document.getElementById("selectedFileName").textContent = "Click or drag & drop file here";
+      document.getElementById("selectedFileMeta").textContent = "Supports PDF, DOC, DOCX, XLSX (Max 25MB)";
+      document.getElementById("uploadProgressWrapper").classList.add("hidden");
+      document.getElementById("uploadProgressBar").style.width = "0%";
+      document.getElementById("publishSubmitBtn").disabled = false;
+      syncUploadLearningAreas();
+    }
+
+    // Admin Manage Table
+    window.renderAdminTable = function() {
+      const tbody = document.getElementById("adminSchemesTableBody");
+      const q = (document.getElementById("adminTableSearch")?.value || "").toLowerCase();
+      const gFilter = document.getElementById("adminTableGradeFilter")?.value || "ALL";
+
+      const rows = state.schemes.filter((s) => {
+        if (gFilter !== "ALL" && s.grade !== gFilter) return false;
+        return `${s.title} ${s.grade} ${s.learningArea} ${s.term}`.toLowerCase().includes(q);
+      });
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-500 text-xs">No schemes match your filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((s) => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="px-4 py-3 font-semibold text-slate-900 max-w-xs truncate">${s.title}</td>
+          <td class="px-4 py-3 whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-xs font-bold">${s.grade}</span>
+            <span class="text-xs text-slate-500 ml-1">${s.term} (${s.year})</span>
+          </td>
+          <td class="px-4 py-3 text-xs font-medium text-slate-700 whitespace-nowrap">${s.learningArea}</td>
+          <td class="px-4 py-3 text-xs font-bold text-slate-600">${s.format || "PDF"}</td>
+          <td class="px-4 py-3 text-center text-xs font-bold text-emerald-700">${s.downloads || 0}</td>
+          <td class="px-4 py-3 text-right whitespace-nowrap space-x-2">
+            <button onclick="openEditModal('${s.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition">
+              Edit
+            </button>
+            <button onclick="deleteSchemeItem('${s.id}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold transition">
+              Delete
+            </button>
+          </td>
+        </tr>
+      `).join("");
+    };
+
+    // Edit Scheme Metadata
+    window.openEditModal = function(id) {
+      const s = state.schemes.find((item) => item.id === id);
+      if (!s) return;
+      document.getElementById("editSchemeId").value = s.id;
+      document.getElementById("editTitle").value = s.title;
+      document.getElementById("editGrade").value = s.grade;
+      document.getElementById("editTerm").value = s.term;
+      document.getElementById("editYear").value = String(s.year);
+      document.getElementById("editLearningArea").value = s.learningArea;
+      document.getElementById("editDescription").value = s.description;
+      document.getElementById("editModal").classList.remove("hidden");
+    };
+
+    window.closeEditModal = function() {
+      document.getElementById("editModal").classList.add("hidden");
+    };
+
+    window.saveEditedScheme = async function(e) {
+      e.preventDefault();
+      const id = document.getElementById("editSchemeId").value;
+      const updated = {
+        title: document.getElementById("editTitle").value.trim(),
+        grade: document.getElementById("editGrade").value,
+        level: getLevelFromGrade(document.getElementById("editGrade").value),
+        term: document.getElementById("editTerm").value,
+        year: document.getElementById("editYear").value,
+        learningArea: document.getElementById("editLearningArea").value,
+        description: document.getElementById("editDescription").value.trim()
+      };
+
+      if (state.firebaseConnected && state.db && !id.startsWith("kicd-") && !id.startsWith("local-")) {
+        try {
+          await updateDoc(doc(state.db, "cba_schemes", id), updated);
+          showToast("Scheme updated in Firestore.", "success");
+        } catch (err) {
+          showToast("Error updating Firestore: " + err.message, "error");
+        }
+      } else {
+        const idx = state.schemes.findIndex((item) => item.id === id);
+        if (idx !== -1) {
+          state.schemes[idx] = { ...state.schemes[idx], ...updated };
+          saveStoredSchemes();
+          refreshUI();
+          showToast("Scheme metadata updated.", "success");
+        }
+      }
+      closeEditModal();
+    };
+
+    // Delete Scheme
+    window.deleteSchemeItem = async function(id) {
+      const scheme = state.schemes.find((s) => s.id === id);
+      if (!scheme) return;
+
+      if (state.firebaseConnected && state.db && !id.startsWith("kicd-") && !id.startsWith("local-")) {
+        try {
+          await deleteDoc(doc(state.db, "cba_schemes", id));
+          if (scheme.storagePath && state.storage) {
+            await deleteObject(ref(state.storage, scheme.storagePath)).catch(() => {});
+          }
+          showToast("Scheme deleted from Firebase Cloud.", "info");
+        } catch (err) {
+          showToast("Failed to delete from Firebase: " + err.message, "error");
+        }
+      } else {
+        if (scheme.hasBinaryFile) {
+          await deleteBinaryFile(id).catch(() => {});
+        }
+        state.schemes = state.schemes.filter((s) => s.id !== id);
+        saveStoredSchemes();
+        refreshUI();
+        showToast("Scheme removed from catalog.", "info");
+      }
+    };
+
+    window.restoreStarterCatalog = function() {
+      state.schemes = [...INITIAL_KICD_CATALOG];
+      saveStoredSchemes();
+      refreshUI();
+      showToast("Default KICD Grades 1–9 catalog restored.", "success");
+    };
+
+    // Firebase Config Save, Disconnect & Standalone Export
+    window.saveFirebaseConfig = function(e) {
+      e.preventDefault();
+      const config = {
+        apiKey: document.getElementById("fb_apiKey").value.trim(),
+        authDomain: document.getElementById("fb_authDomain").value.trim(),
+        projectId: document.getElementById("fb_projectId").value.trim(),
+        storageBucket: document.getElementById("fb_storageBucket").value.trim(),
+        messagingSenderId: document.getElementById("fb_messagingSenderId").value.trim(),
+        appId: document.getElementById("fb_appId").value.trim()
+      };
+
+      localStorage.setItem(STORAGE_KEY_FB_CONFIG, JSON.stringify(config));
+      showToast("Connecting to Firebase Cloud...", "info");
+      connectToFirebase(config);
+    };
+
+    window.disconnectFirebaseCloud = async function() {
+      localStorage.removeItem(STORAGE_KEY_FB_CONFIG);
+      if (state.unsubscribeSnapshot) {
+        state.unsubscribeSnapshot();
+        state.unsubscribeSnapshot = null;
+      }
+      state.db = null;
+      state.storage = null;
+      document.getElementById("firebaseConfigForm").reset();
+      updateConnectionBadge(false);
+      loadStoredSchemes();
+      showToast("Firebase Cloud keys cleared.", "info");
+    };
+
+    window.exportStandaloneHtmlWithKeys = function() {
+      const config = {
+        apiKey: document.getElementById("fb_apiKey").value.trim(),
+        authDomain: document.getElementById("fb_authDomain").value.trim(),
+        projectId: document.getElementById("fb_projectId").value.trim(),
+        storageBucket: document.getElementById("fb_storageBucket").value.trim(),
+        messagingSenderId: document.getElementById("fb_messagingSenderId").value.trim(),
+        appId: document.getElementById("fb_appId").value.trim()
+      };
+
+      if (!config.apiKey || !config.projectId) {
+        showToast("Enter your Firebase apiKey and projectId first before exporting.", "error");
+        return;
+      }
+
+      const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML.replace(
+        "const EMBEDDED_FIREBASE_CONFIG = null;",
+        `const EMBEDDED_FIREBASE_CONFIG = ${JSON.stringify(config, null, 2)};`
+      );
+
+      const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      showToast("Exported standalone index.html with embedded Firebase keys!", "success");
+    };
+
+    window.copySecurityRules = function() {
+      const text = document.getElementById("securityRulesSnippet").innerText;
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      textarea.remove();
+      showToast("Production Firebase Security Rules copied to clipboard!", "success");
+    };
+
+    // Portal Settings & PIN
+    window.savePortalSettings = function(e) {
+      e.preventDefault();
+      const title = document.getElementById("settingBrandTitle").value.trim();
+      const subtitle = document.getElementById("settingBrandSubtitle").value.trim();
+      const newPin = document.getElementById("settingAdminPin").value.trim();
+
+      if (title) {
+        document.getElementById("headerBrandTitle").textContent = title;
+        document.title = `${title} | Kenyan Grade 1–9 Rationalized CBE / CBA Portal`;
+      }
+      if (subtitle) {
+        document.getElementById("headerBrandSubtitle").textContent = subtitle;
+      }
+      localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify({ title, subtitle }));
+
+      if (newPin.length >= 4) {
+        localStorage.setItem(STORAGE_KEY_ADMIN_PIN, newPin);
+        document.getElementById("settingAdminPin").value = "";
+        showToast("Portal settings and new Admin PIN saved!", "success");
+      } else {
+        showToast("Portal settings updated!", "success");
+      }
+    };
+
+    function applySavedSettings() {
+      const raw = localStorage.getItem(STORAGE_KEY_SETTINGS);
+      if (!raw) return;
+      try {
+        const s = JSON.parse(raw);
+        if (s.title) {
+          document.getElementById("headerBrandTitle").textContent = s.title;
+          document.getElementById("settingBrandTitle").value = s.title;
+        }
+        if (s.subtitle) {
+          document.getElementById("headerBrandSubtitle").textContent = s.subtitle;
+          document.getElementById("settingBrandSubtitle").value = s.subtitle;
+        }
+      } catch (e) {}
+    }
+
+    // Application Boot
+    window.addEventListener("DOMContentLoaded", () => {
+      applySavedSettings();
+      populateLearningAreaDropdowns();
+
+      if (EMBEDDED_FIREBASE_CONFIG && EMBEDDED_FIREBASE_CONFIG.apiKey) {
+        connectToFirebase(EMBEDDED_FIREBASE_CONFIG);
+        return;
+      }
+
+      const savedConfigRaw = localStorage.getItem(STORAGE_KEY_FB_CONFIG);
+      if (savedConfigRaw) {
+        try {
+          const parsedConfig = JSON.parse(savedConfigRaw);
+          connectToFirebase(parsedConfig);
+          return;
+        } catch (e) {
+          console.warn("Saved Firebase config unreadable.");
+        }
+      }
+
+      updateConnectionBadge(false);
+      loadStoredSchemes();
+    });
+  </script>
+</body>
+</html>
